@@ -128,7 +128,7 @@ async function details(i) {
       }
     };
     box.append(resolve);
-  } else box.append(el("p", "", "This is a sample listing."));
+  } else if (i.demo) box.append(el("p", "", "This is a sample listing."));
   $("#detailDialog").showModal();
 }
 $("#open").onclick = async () => {

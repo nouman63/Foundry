@@ -1,3 +1,4 @@
+import { ownsListing } from "./validation.js";
 import { Amplify } from "aws-amplify";
 import {
   fetchAuthSession,
@@ -92,12 +93,9 @@ export async function resolveCloud(id) {
 }
 export async function canResolve(item) {
   const session = await fetchAuthSession();
-  const u = await user();
-  return (
-    item.owner === `${u?.userId}::${u?.username}` ||
-    item.owner === u?.userId ||
-    (session.tokens?.accessToken?.payload["cognito:groups"] || []).includes(
-      "Admins",
-    )
+  return ownsListing(
+    item.owner,
+    await user(),
+    session.tokens?.accessToken?.payload["cognito:groups"] || [],
   );
 }

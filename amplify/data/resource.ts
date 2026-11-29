@@ -2,6 +2,7 @@ import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 const schema = a.schema({
   Listing: a
     .model({
+      owner: a.string(),
       title: a.string().required(),
       type: a.enum(["Lost", "Found"]),
       category: a.string().required(),

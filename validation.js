@@ -11,3 +11,13 @@ export function validateListing(item) {
     throw Error("Invalid listing type");
   return item;
 }
+
+export function ownsListing(owner, user, groups = []) {
+  if (!user) return false;
+  return (
+    groups.includes("Admins") ||
+    [user.username, user.userId, user.userId + "::" + user.username]
+      .filter(Boolean)
+      .includes(owner)
+  );
+}
