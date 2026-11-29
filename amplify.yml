@@ -4,6 +4,7 @@ backend:
     build:
       commands:
         - npm ci
+        - export APP_URL="https://${AWS_BRANCH}.${AWS_APP_ID}.amplifyapp.com/"
         - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
 frontend:
   phases:
