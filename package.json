@@ -1,0 +1,38 @@
+{
+  "name": "foundry-campus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node prepare-config.js && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test tests/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "predev": "node prepare-config.js"
+  },
+  "dependencies": {
+    "aws-amplify": "^6.22.2"
+  },
+  "devDependencies": {
+    "@aws-sdk/s3-request-presigner": "latest",
+    "vite": "latest",
+    "eslint": "latest",
+    "@eslint/js": "latest",
+    "globals": "latest",
+    "prettier": "latest",
+    "typescript": "latest",
+    "@types/aws-lambda": "latest",
+    "@types/node": "latest",
+    "@aws-amplify/backend": "latest",
+    "@aws-amplify/backend-cli": "latest",
+    "aws-cdk-lib": "latest",
+    "constructs": "latest",
+    "@aws-sdk/client-cognito-identity-provider": "latest",
+    "@aws-sdk/client-s3": "latest",
+    "@aws-sdk/s3-presigned-post": "latest"
+  }
+}

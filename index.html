@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Foundry · Campus lost & found</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">◈ Foundry <span>CAMPUS LOST & FOUND</span></a
+      ><button id="open">+ Post an item</button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">A LITTLE HELP. A HAPPY REUNION.</div>
+        <h1>Lost on campus?<br /><em>Let’s bring it home.</em></h1>
+        <p>A shared place for misplaced things and the people who find them.</p>
+      </section>
+      <p id="status" role="status"></p>
+      <section class="board">
+        <div class="toolbar">
+          <div class="tabs" aria-label="Listing type">
+            <button class="active" data-filter="All">All items</button
+            ><button data-filter="Lost">Lost</button
+            ><button data-filter="Found">Found</button>
+          </div>
+          <input
+            id="search"
+            type="search"
+            aria-label="Search items"
+            placeholder="Search an item or location…"
+          /><select id="category" aria-label="Category">
+            <option>All categories</option>
+            <option>Electronics</option>
+            <option>Books & stationery</option>
+            <option>Personal items</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="section-title">
+          <h2>The campus board</h2>
+          <span id="count"></span>
+        </div>
+        <div id="list" class="grid"></div>
+        <p id="empty" hidden>
+          No matching items. Try another search or post an item.
+        </p>
+      </section>
+      <footer>
+        Good things find their way back.
+        <span>Local prototype · Data is saved in this browser</span>
+      </footer>
+    </main>
+    <dialog id="formDialog">
+      <form id="postForm">
+        <div class="dialog-title">
+          <h2>Post an item</h2>
+          <button type="button" class="quiet" id="close">Close</button>
+        </div>
+        <p>
+          Share enough detail to help someone recognize it. Keep private
+          identifiers out of your post.
+        </p>
+        <label
+          >Type<select name="type">
+            <option>Lost</option>
+            <option>Found</option>
+          </select></label
+        ><label
+          >Item title<input
+            name="title"
+            required
+            maxlength="80"
+            placeholder="e.g. Blue notebook" /></label
+        ><label
+          >Category<select name="category">
+            <option>Electronics</option>
+            <option>Books & stationery</option>
+            <option>Personal items</option>
+            <option>Other</option>
+          </select></label
+        ><label
+          >Location<input
+            name="location"
+            required
+            maxlength="100"
+            placeholder="e.g. Library, first floor" /></label
+        ><label
+          >Description<textarea
+            name="description"
+            required
+            maxlength="600"
+            rows="3"
+          ></textarea></label
+        ><label
+          >Photo<input
+            name="photo"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            required
+        /></label>
+        <p id="error" role="alert"></p>
+        <button type="submit">Publish listing</button>
+      </form>
+    </dialog>
+    <dialog id="detailDialog">
+      <div id="detail"></div>
+      <button id="detailClose" class="quiet">Close</button>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
