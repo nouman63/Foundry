@@ -3,6 +3,8 @@ backend:
   phases:
     build:
       commands:
+        - nvm use 22
+        - npm install --global npm@11.16.0
         - npm ci
         - export APP_URL="https://${AWS_BRANCH}.${AWS_APP_ID}.amplifyapp.com/"
         - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
